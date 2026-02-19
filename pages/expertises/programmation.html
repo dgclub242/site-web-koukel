@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programmation - Groupe La Passerelle</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .expertise-hero {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('../../images/dev-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            padding: 10rem 5% 6rem;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .expertise-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideInLeft 1s ease;
+        }
+        
+        .expertise-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+            animation: slideInRight 1s ease;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .expertise-details {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: var(--secondary-color);
+        }
+        
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb a {
+            color: var(--white);
+            opacity: 0.8;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        .tech-badge {
+            background: var(--light-bg);
+            color: var(--text-color);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .tech-badge:hover {
+            background: var(--secondary-color);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header fixe avec navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="../../index.html">
+                <h1>La Passerelle</h1>
+            </a>
+        </div>
+        <div class="menu-toggle" id="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-menu" id="nav-menu">
+            <li><a href="../../index.html">Accueil</a></li>
+            <li><a href="../historique.html">Notre Histoire</a></li>
+            <li><a href="../equipe.html">Équipe</a></li>
+            <li><a href="../valeurs.html">Valeurs</a></li>
+            <li class="dropdown">
+                <a href="#" class="active">Expertises <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="analyse-donnees.html">Analyse de Données</a></li>
+                    <li><a href="reseaux.html">Réseaux</a></li>
+                    <li><a href="bases-donnees.html">Bases de Données</a></li>
+                    <li><a href="programmation.html" class="active">Programmation</a></li>
+                    <li><a href="securite.html">Sécurité</a></li>
+                    <li><a href="intelligence-artificielle.html">IA & Big Data</a></li>
+                </ul>
+            </li>
+            <li><a href="../actualites.html">Actualités</a></li>
+            <li><a href="../recrutement.html">Carrières</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><button id="dark-mode-toggle" class="theme-btn"><i class="fas fa-moon"></i></button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Hero section -->
+        <section class="expertise-hero">
+            <h1>Programmation & Développement</h1>
+            <p>Des applications sur mesure, web et mobile, conçues avec les dernières technologies</p>
+            <div class="breadcrumb">
+                <a href="../../index.html">Accueil</a> >
+                <a href="#">Expertises</a> >
+                <span>Programmation</span>
+            </div>
+        </section>
+
+        <!-- Introduction -->
+        <section class="expertise-details">
+            <h2 class="section-title">Développement Web, Mobile & Applications</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">Nous concevons et développons des applications robustes, évolutives et performantes, adaptées à vos besoins métier.</p>
+                <!-- Services -->
+    <div class="service-grid">
+        <div class="service-card">
+            <i class="fas fa-globe"></i>
+            <h3>Développement Web</h3>
+            <p>Sites et applications web modernes, responsives et optimisés pour le référencement.</p>
+            <ul style="margin-top: 1rem; list-style: none;">
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Frontend : React, Vue.js, Angular</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Backend : Node.js, Python, PHP</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> CMS : WordPress, Drupal</li>
+            </ul>
+        </div>
+        
+        <div class="service-card">
+            <i class="fas fa-mobile-alt"></i>
+            <h3>Applications Mobiles</h3>
+            <p>Apps natives et hybrides pour iOS et Android, avec une expérience utilisateur optimale.</p>
+            <ul style="margin-top: 1rem; list-style: none;">
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> React Native, Flutter</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Swift (iOS), Kotlin (Android)</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> PWA (Progressive Web Apps)</li>
+            </ul>
+        </div>
+        
+        <div class="service-card">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h3>Architectures Cloud</h3>
+            <p>Applications conçues pour le cloud, scalables et résilientes.</p>
+            <ul style="margin-top: 1rem; list-style: none;">
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Microservices</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Serverless (AWS Lambda)</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Conteneurs Docker/Kubernetes</li>
+            </ul>
+        </div>
+        
+        <div class="service-card">
+            <i class="fas fa-code-branch"></i>
+            <h3>DevOps & CI/CD</h3>
+            <p>Automatisation des déploiements et intégration continue pour une livraison rapide et fiable.</p>
+            <ul style="margin-top: 1rem; list-style: none;">
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Jenkins, GitLab CI</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Infrastructure as Code</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Monitoring & Logging</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Technologies -->
+<style>
+    .technologies {
+        background: var(--light-bg);
+        padding: 4rem 5%;
+        text-align: center;
+    }
+    
+    .tech-icons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+    
+    .tech-item {
+        text-align: center;
+        width: 100px;
+    }
+    
+    .tech-item img {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 0.5rem;
+        filter: grayscale(100%);
+        transition: filter 0.3s;
+    }
+    
+    .tech-item:hover img {
+        filter: grayscale(0%);
+    }
+    
+    .tech-item p {
+        font-size: 0.9rem;
+        color: var(--text-color);
+    }
+    
+    .tech-category {
+        margin: 3rem 0 1rem;
+        color: var(--primary-color);
+        font-size: 1.5rem;
+    }
+    
+    .case-studies {
+        padding: 4rem 5%;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .case-card {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 2rem;
+        background: var(--white);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        margin-bottom: 2rem;
+    }
+    
+    .case-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .case-content {
+        padding: 2rem;
+    }
+    
+    .case-content h3 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+    }
+    
+    .results {
+        display: flex;
+        gap: 2rem;
+        margin-top: 1.5rem;
+    }
+    
+    .result-item {
+        text-align: center;
+    }
+    
+    .result-value {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: var(--secondary-color);
+    }
+    
+    @media (max-width: 768px) {
+        .expertise-hero h1 {
+            font-size: 2.5rem;
+        }
+        
+        .case-card {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="technologies">
+    <h2 class="section-title">Notre Stack Technologique</h2>
+    
+    <h3 class="tech-category">Frontend</h3>
+    <div class="tech-icons">
+        <div class="tech-item">
+            <img src="../../images/tech/react.png" alt="React">
+            <p>React</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/vue.png" alt="Vue.js">
+            <p>Vue.js</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/angular.png" alt="Angular">
+            <p>Angular</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/typescript.png" alt="TypeScript">
+            <p>TypeScript</p>
+        </div>
+    </div>
+    
+    <h3 class="tech-category">Backend</h3>
+    <div class="tech-icons">
+        <div class="tech-item">
+            <img src="../../images/tech/nodejs.png" alt="Node.js">
+            <p>Node.js</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/python.png" alt="Python">
+            <p>Python</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/java.png" alt="Java">
+            <p>Java</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/php.png" alt="PHP">
+            <p>PHP</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/ruby.png" alt="Ruby">
+            <p>Ruby</p>
+        </div>
+    </div>
+    
+    <h3 class="tech-category">Mobile</h3>
+    <div class="tech-icons">
+        <div class="tech-item">
+            <img src="../../images/tech/react-native.png" alt="React Native">
+            <p>React Native</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/flutter.png" alt="Flutter">
+            <p>Flutter</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/swift.png" alt="Swift">
+            <p>Swift</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/kotlin.png" alt="Kotlin">
+            <p>Kotlin</p>
+        </div>
+    </div>
+</section>
+        <!-- Méthodologie -->
+        <section style="padding: 4rem 5%; max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Notre Méthodologie Agile</h2>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3rem;">
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="background: var(--secondary-color); color: var(--white); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">1</div>
+                    <h4>Analyse des besoins</h4>
+                    <p style="color: var(--text-light);">Cadrage et spécifications</p>
+                </div>
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="background: var(--secondary-color); color: var(--white); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">2</div>
+                    <h4>Design & Prototype</h4>
+                    <p style="color: var(--text-light);">Maquettes et validation</p>
+                </div>
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="background: var(--secondary-color); color: var(--white); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">3</div>
+                    <h4>Développement itératif</h4>
+                    <p style="color: var(--text-light);">Sprints et revues régulières</p>
+                </div>
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="background: var(--secondary-color); color: var(--white); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">4</div>
+                    <h4>Tests & Déploiement</h4>
+                    <p style="color: var(--text-light);">QA, recette et mise en production</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cas d'usage -->
+        <section class="case-studies">
+            <h2 class="section-title">Réalisations</h2>
+            
+            <div class="case-card">
+                <img src="../../images/case-ecommerce.jpg" alt="Cas e-commerce">
+                <div class="case-content">
+                    <h3>Plateforme e-commerce B2B</h3>
+                    <p>Développement d'une plateforme e-commerce avec React et Node.js, intégrant un catalogue de 50,000 produits et un système de paiement sécurisé.</p>
+                    <div class="results">
+                        <div class="result-item">
+                            <div class="result-value">+150%</div>
+                            <div>Ventes en ligne</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">50K</div>
+                            <div>Produits</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="case-card">
+                <img src="../../images/case-mobileapp.jpg" alt="Cas app mobile">
+                <div class="case-content">
+                    <h3>Application mobile de livraison</h3>
+                    <p>Application React Native pour la livraison de repas, avec géolocalisation en temps réel et système de notation.</p>
+                    <div class="results">
+                        <div class="result-item">
+                            <div class="result-value">100K+</div>
+                            <div>Téléchargements</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">4.8</div>
+                            <div>Note App Store</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="case-card">
+                <img src="../../images/case-api.jpg" alt="Cas API">
+                <div class="case-content">
+                    <h3>API de gestion pour startup FinTech</h3>
+                    <p>Développement d'une API RESTful scalable gérant des millions de transactions quotidiennes.</p>
+                    <div class="results">
+                        <div class="result-item">
+                            <div class="result-value">1M+</div>
+                            <div>Requêtes/jour</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">99.99%</div>
+                            <div>Disponibilité</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section style="text-align: center; padding: 4rem 5%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: var(--white);">
+            <h2 style="margin-bottom: 1rem;">Vous avez un projet de développement ?</h2>
+            <p style="max-width: 600px; margin: 0 auto 2rem;">De l'idée à la réalisation, nos développeurs vous accompagnent à chaque étape.</p>
+            <a href="../contact.html" style="background: var(--white); color: var(--primary-color); padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: bold;">Discuter de votre projet</a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Groupe La Passerelle</h3>
+                <p>Votre partenaire de confiance pour la transformation numérique</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Liens Rapides</h3>
+                <ul>
+                    <li><a href="../historique.html">Notre Histoire</a></li>
+                    <li><a href="../equipe.html">Équipe</a></li>
+                    <li><a href="../valeurs.html">Valeurs</a></li>
+                    <li><a href="../recrutement.html">Carrières</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Expertises</h3>
+                <ul>
+                    <li><a href="analyse-donnees.html">Analyse de Données</a></li>
+                    <li><a href="reseaux.html">Réseaux</a></li>
+                    <li><a href="bases-donnees.html">Bases de Données</a></li>
+                    <li><a href="programmation.html">Programmation</a></li>
+                    <li><a href="securite.html">Sécurité</a></li>
+                    <li><a href="intelligence-artificielle.html">IA & Big Data</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> ngoyo puma</p>
+                <p><i class="fas fa-phone"></i> +242067159214</p>
+                <p><i class="fas fa-envelope"></i> edouardpoaty6@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Groupe La Passerelle. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/dark-mode.js"></script>
+    <script>
+        // Gestion du menu actif
+        const currentPage = window.location.pathname.split('/').pop();
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        
+        navLinks.forEach(link => {
+            const linkHref = link.getAttribute('href');
+            if (linkHref === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

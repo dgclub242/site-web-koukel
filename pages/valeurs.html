@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Valeurs - Groupe La Passerelle</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Styles spécifiques à la page valeurs */
+        .values-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 8rem 5% 6rem;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .values-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .values-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .value-card-large {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(52, 152, 219, 0.1);
+        }
+        
+        .value-card-large:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .value-card-large:hover .value-icon {
+            transform: scale(1.1) rotate(360deg);
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+        
+        .value-card-large::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+        
+        .value-card-large:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .value-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--secondary-color);
+            transition: all 0.5s;
+            border: 3px solid transparent;
+        }
+        
+        .value-card-large:hover .value-icon {
+            border-color: var(--secondary-color);
+        }
+        
+        .value-card-large h3 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .value-card-large p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .value-quote {
+            font-style: italic;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            border-top: 2px dashed var(--light-bg);
+            padding-top: 1.5rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header fixe avec navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="../index.html">
+                <h1>La Passerelle</h1>
+            </a>
+        </div>
+        <div class="menu-toggle" id="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-menu" id="nav-menu">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="historique.html">Notre Histoire</a></li>
+            <li><a href="equipe.html">Équipe</a></li>
+            <li><a href="valeurs.html" class="active">Valeurs</a></li>
+            <li class="dropdown">
+                <a href="#">Expertises <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="expertises/analyse-donnees.html">Analyse de Données</a></li>
+                    <li><a href="expertises/reseaux.html">Réseaux</a></li>
+                    <li><a href="expertises/bases-donnees.html">Bases de Données</a></li>
+                    <li><a href="expertises/programmation.html">Programmation</a></li>
+                    <li><a href="expertises/securite.html">Sécurité</a></li>
+                    <li><a href="expertises/intelligence-artificielle.html">IA & Big Data</a></li>
+                </ul>
+            </li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="recrutement.html">Carrières</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><button id="dark-mode-toggle" class="theme-btn"><i class="fas fa-moon"></i></button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Hero section avec animation -->
+        <section class="values-hero">
+            <h1>Nos Valeurs Fondatrices</h1>
+            <p>L'ADN du Groupe La Passerelle : des valeurs qui guisent chacune de nos actions et renforcent notre engagement envers l'excellence</p>
+        </section>
+        <!-- Grille des valeurs principales -->
+<div class="values-grid">
+    <div class="value-card-large fade-in">
+        <div class="value-icon">
+            <i class="fas fa-handshake"></i>
+        </div>
+        <h3>Confiance</h3>
+        <p>La confiance est le fondement de toutes nos relations, qu'elles soient avec nos clients, nos partenaires ou nos collaborateurs. Nous construisons des relations durables basées sur la transparence et l'intégrité.</p>
+        <div class="value-quote">
+            "La confiance ne se demande pas, elle se mérite"
+        </div>
+    </div>
+
+    <div class="value-card-large fade-in">
+        <div class="value-icon">
+            <i class="fas fa-lightbulb"></i>
+        </div>
+        <h3>Innovation</h3>
+        <p>Nous repoussons constamment les limites de la technologie pour offrir des solutions toujours plus performantes et adaptées aux enjeux de demain.</p>
+        <div class="value-quote">
+            "L'innovation est notre moteur quotidien"
+        </div>
+    </div>
+
+    <div class="value-card-large fade-in">
+        <div class="value-icon">
+            <i class="fas fa-users"></i>
+        </div>
+        <h3>Collaboration</h3>
+        <p>Nous croyons en la force du collectif. Chaque succès est le fruit d'une collaboration étroite entre nos équipes et nos clients.</p>
+        <div class="value-quote">
+            "Seul on va plus vite, ensemble on va plus loin"
+        </div>
+    </div>
+
+    <div class="value-card-large fade-in">
+        <div class="value-icon">
+            <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3>Excellence</h3>
+        <p>Nous visons l'excellence dans tout ce que nous entreprenons. La qualité et la rigueur sont au cœur de notre démarche.</p>
+        <div class="value-quote">
+            "L'excellence n'est pas un acte, mais une habitude"
+        </div>
+    </div>
+
+    <div class="value-card-large fade-in">
+        <div class="value-icon">
+            <i class="fas fa-heart"></i>
+        </div>
+        <h3>Bienveillance</h3>
+        <p>Nous cultivons un environnement de travail respectueux où chacun peut s'épanouir et donner le meilleur de lui-même.</p>
+        <div class="value-quote">
+            "La bienveillance est notre force collective"
+        </div>
+    </div>
+
+    <div class="value-card-large fade-in">
+        <div class="value-icon">
+            <i class="fas fa-globe"></i>
+        </div>
+        <h3>Responsabilité</h3>
+        <p>Nous agissons de manière éthique et responsable, conscients de notre impact sur la société et l'environnement.</p>
+        <div class="value-quote">
+            "Innover avec conscience, agir avec responsabilité"
+        </div>
+    </div>
+</div>
+
+<!-- Section intermédiaire avec style -->
+<style>
+    .commitment-section {
+        background: linear-gradient(135deg, var(--light-bg) 0%, var(--white) 100%);
+        padding: 5rem 5%;
+        text-align: center;
+    }
+    
+    .commitment-section h2 {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+    }
+    
+    .commitment-section > p {
+        max-width: 700px;
+        margin: 0 auto 3rem;
+        color: var(--text-light);
+    }
+    
+    .commitment-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 3rem auto 0;
+    }
+    
+    .commitment-item {
+        padding: 2rem;
+        background: var(--white);
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s;
+    }
+    
+    .commitment-item:hover {
+        transform: translateY(-5px);
+    }
+    
+    .commitment-item i {
+        font-size: 2.5rem;
+        color: var(--secondary-color);
+        margin-bottom: 1rem;
+        transition: transform 0.3s;
+    }
+    
+    .commitment-item:hover i {
+        transform: scale(1.2);
+    }
+    
+    .commitment-item h4 {
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+        font-size: 1.3rem;
+    }
+    
+    .stats-banner {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        padding: 4rem 5%;
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 2rem;
+        color: var(--white);
+    }
+    
+    .stat-item {
+        text-align: center;
+    }
+    
+    .stat-number {
+        font-size: 3rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+    
+    .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
+
+<!-- Statistiques -->
+<section class="stats-banner">
+    <div class="stat-item">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Années d'engagement</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Clients satisfaits</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">Taux de recommandation</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">120</div>
+        <div class="stat-label">Collaborateurs engagés</div>
+    </div>
+</section>
+        <!-- Engagements RSE -->
+        <section class="commitment-section">
+            <h2>Nos Engagements RSE</h2>
+            <p>Au-delà de nos valeurs, nous nous engageons concrètement pour un numérique plus responsable et inclusif.</p>
+            
+            <div class="commitment-grid">
+                <div class="commitment-item">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Environnement</h4>
+                    <p>Réduction de 40% de notre empreinte carbone d'ici 2025</p>
+                </div>
+                <div class="commitment-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h4>Formation</h4>
+                    <p>40 heures de formation par an et par collaborateur</p>
+                </div>
+                <div class="commitment-item">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h4>Solidarité</h4>
+                    <p>Partenariat avec 5 associations pour l'inclusion numérique</p>
+                </div>
+                <div class="commitment-item">
+                    <i class="fas fa-balance-scale"></i>
+                    <h4>Égalité</h4>
+                    <p>Index d'égalité professionnelle de 94/100</p>
+                </div>
+                <div class="commitment-item">
+                    <i class="fas fa-recycle"></i>
+                    <h4>Économie circulaire</h4>
+                    <p>100% de nos équipements reconditionnés ou recyclés</p>
+                </div>
+                <div class="commitment-item">
+                    <i class="fas fa-heartbeat"></i>
+                    <h4>Qualité de vie</h4>
+                    <p>Télétravail flexible et semaine de 4 jours possible</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section style="text-align: center; padding: 4rem 5%; background: var(--white);">
+            <h2 style="color: var(--primary-color); margin-bottom: 1rem;">Vous partagez nos valeurs ?</h2>
+            <p style="max-width: 600px; margin: 0 auto 2rem; color: var(--text-light);">Rejoignez une équipe où l'humain et l'excellence technologique se rencontrent chaque jour.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="recrutement.html" style="background: var(--secondary-color); color: var(--white); padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: bold;">Voir nos offres</a>
+                <a href="contact.html" style="background: transparent; color: var(--primary-color); padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: bold; border: 2px solid var(--primary-color);">Nous contacter</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Groupe La Passerelle</h3>
+                <p>Votre partenaire de confiance pour la transformation numérique</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Liens Rapides</h3>
+                <ul>
+                    <li><a href="historique.html">Notre Histoire</a></li>
+                    <li><a href="equipe.html">Équipe</a></li>
+                    <li><a href="valeurs.html">Valeurs</a></li>
+                    <li><a href="recrutement.html">Carrières</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Expertises</h3>
+                <ul>
+                    <li><a href="expertises/analyse-donnees.html">Analyse de Données</a></li>
+                    <li><a href="expertises/reseaux.html">Réseaux</a></li>
+                    <li><a href="expertises/bases-donnees.html">Bases de Données</a></li>
+                    <li><a href="expertises/programmation.html">Programmation</a></li>
+                    <li><a href="expertises/securite.html">Sécurité</a></li>
+                    <li><a href="expertises/intelligence-artificielle.html">IA & Big Data</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> ngoyo puma</p>
+                <p><i class="fas fa-phone"></i> +242067159214</p>
+                <p><i class="fas fa-envelope"></i> edouardpoaty6@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Groupe La Passerelle. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/dark-mode.js"></script>
+    <script>
+        // Animation au scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            function checkFade() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementTop < windowHeight * 0.85) {
+                        element.classList.add('visible');
+                    }
+                });
+            }
+            
+            // Vérifier au chargement
+            checkFade();
+            
+            // Vérifier au scroll
+            window.addEventListener('scroll', checkFade);
+        });
+
+        // Gestion du menu actif
+        const currentPage = window.location.pathname.split('/').pop();
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        
+        navLinks.forEach(link => {
+            const linkHref = link.getAttribute('href');
+            if (linkHref === currentPage || (currentPage === '' && linkHref === 'index.html')) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

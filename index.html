@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groupe La Passerelle - ESN Innovante</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Menu Burger JavaScript -->
+    <nav class="navbar">
+        <div class="logo">
+            <h1>La Passerelle</h1>
+        </div>
+        <div class="menu-toggle" id="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-menu" id="nav-menu">
+            <li><a href="index.html" class="active">Accueil</a></li>
+            <li><a href="pages/historique.html">Notre Histoire</a></li>
+            <li><a href="pages/equipe.html">Équipe</a></li>
+            <li><a href="pages/valeurs.html">Valeurs</a></li>
+            <li class="dropdown">
+                <a href="#">Expertises <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="pages/expertises/analyse-donnees.html">Analyse de Données</a></li>
+                    <li><a href="pages/expertises/reseaux.html">Réseaux</a></li>
+                    <li><a href="pages/expertises/bases-donnees.html">Bases de Données</a></li>
+                    <li><a href="pages/expertises/programmation.html">Programmation</a></li>
+                    <li><a href="pages/expertises/securite.html">Sécurité</a></li>
+                    <li><a href="pages/expertises/intelligence-artificielle.html">IA & Big Data</a></li>
+                </ul>
+            </li>
+            <li><a href="pages/actualites.html">Actualités</a></li>
+            <li><a href="pages/recrutement.html">Carrières</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+            <li><button id="dark-mode-toggle" class="theme-btn"><i class="fas fa-moon"></i></button></li>
+        </ul>
+    </nav>
+
+    <!-- Carrousel d'images -->
+    <div class="carousel-container">
+        <div class="carousel-slide">
+            <div class="slide active">
+                <img src="images/slide1.jpg" alt="Innovation technologique">
+                <div class="slide-content">
+                    <h2>L'excellence numérique à votre service</h2>
+                    <p>Expertise en analyse de données, réseaux et sécurité</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="images/slide2.jpg" alt="Équipe dynamique">
+                <div class="slide-content">
+                    <h2>Une équipe d'experts passionnés</h2>
+                    <p>Plus de 15 ans d'expérience dans le numérique</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="images/slide3.jpg" alt="Solutions innovantes">
+                <div class="slide-content">
+                    <h2>Des solutions sur mesure</h2>
+                    <p>Accompagnement de A à Z dans vos projets digitaux</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-btn prev" onclick="changeSlide(-1)">❮</button>
+        <button class="carousel-btn next" onclick="changeSlide(1)">❯</button>
+        <div class="carousel-dots"></div>
+    </div>
+
+    <!-- Points forts du groupe -->
+    <section class="features">
+        <h2 class="section-title">Nos Points Forts</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Analyse de Données</h3>
+                <p>Statistiques avancées, Big Data et Business Intelligence</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-network-wired"></i>
+                <h3>Réseaux</h3>
+                <p>Installation, configuration et maintenance</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-database"></i>
+                <h3>Bases de Données</h3>
+                <p>Modélisation, administration SQL/NoSQL</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-code"></i>
+                <h3>Programmation</h3>
+                <p>Développement web, mobile et applications</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Sécurité</h3>
+                <p>Audit, cybersécurité et protection des données</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-brain"></i>
+                <h3>Intelligence Artificielle</h3>
+                <p>Machine Learning, Deep Learning et IA générative</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Actualités récentes -->
+    <section class="news-preview">
+        <h2 class="section-title">Dernières Actualités</h2>
+        <div class="news-grid">
+            <article class="news-card">
+                <img src="images/news1.jpg" alt="Actualité 1">
+                <div class="news-content">
+                    <h3>Nouvelle certification ISO 27001</h3>
+                    <p>Nous renforçons notre engagement en matière de sécurité...</p>
+                    <a href="pages/actualites.html" class="read-more">Lire la suite</a>
+                </div>
+            </article>
+            <article class="news-card">
+                <img src="images/news2.jpg" alt="Actualité 2">
+                <div class="news-content">
+                    <h3>Partenariat avec Microsoft Azure</h3>
+                    <p>Pour des solutions cloud toujours plus performantes...</p>
+                    <a href="pages/actualites.html" class="read-more">Lire la suite</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Groupe La Passerelle</h3>
+                <p>Votre partenaire de confiance pour la transformation numérique</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Liens Rapides</h3>
+                <ul>
+                    <li><a href="pages/historique.html">Notre Histoire</a></li>
+                    <li><a href="pages/equipe.html">Équipe</a></li>
+                    <li><a href="pages/recrutement.html">Carrières</a></li>
+                    <li><a href="pages/contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> ngoyo puma</p>
+                <p><i class="fas fa-phone"></i> +242067159214</p>
+                <p><i class="fas fa-envelope"></i>edouardpoaty6@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Groupe La Passerelle. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/carousel.js"></script>
+    <script src="js/dark-mode.js"></script>
+</body>
+</html>

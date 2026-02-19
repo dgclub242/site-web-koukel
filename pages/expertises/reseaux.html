@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réseaux - Groupe La Passerelle</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .expertise-hero {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('../../images/network-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            padding: 10rem 5% 6rem;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .expertise-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideInLeft 1s ease;
+        }
+        
+        .expertise-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+            animation: slideInRight 1s ease;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .expertise-details {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: var(--secondary-color);
+        }
+        
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb a {
+            color: var(--white);
+            opacity: 0.8;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header fixe avec navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="../../index.html">
+                <h1>La Passerelle</h1>
+            </a>
+        </div>
+        <div class="menu-toggle" id="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-menu" id="nav-menu">
+            <li><a href="../../index.html">Accueil</a></li>
+            <li><a href="../historique.html">Notre Histoire</a></li>
+            <li><a href="../equipe.html">Équipe</a></li>
+            <li><a href="../valeurs.html">Valeurs</a></li>
+            <li class="dropdown">
+                <a href="#" class="active">Expertises <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="analyse-donnees.html">Analyse de Données</a></li>
+                    <li><a href="reseaux.html" class="active">Réseaux</a></li>
+                    <li><a href="bases-donnees.html">Bases de Données</a></li>
+                    <li><a href="programmation.html">Programmation</a></li>
+                    <li><a href="securite.html">Sécurité</a></li>
+                    <li><a href="intelligence-artificielle.html">IA & Big Data</a></li>
+                </ul>
+            </li>
+            <li><a href="../actualites.html">Actualités</a></li>
+            <li><a href="../recrutement.html">Carrières</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><button id="dark-mode-toggle" class="theme-btn"><i class="fas fa-moon"></i></button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Hero section -->
+        <section class="expertise-hero">
+            <h1>Réseaux & Infrastructure</h1>
+            <p>Des infrastructures réseau robustes, sécurisées et performantes</p>
+            <div class="breadcrumb">
+                <a href="../../index.html">Accueil</a> >
+                <a href="#">Expertises</a> >
+                <span>Réseaux</span>
+            </div>
+        </section>
+
+        <!-- Introduction -->
+        <section class="expertise-details">
+            <h2 class="section-title">Installation, Configuration & Maintenance</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">Nous concevons, déployons et maintenons des infrastructures réseau adaptées à vos besoins, avec un haut niveau de performance et de sécurité.</p>
+                <!-- Services -->
+    <div class="service-grid">
+        <div class="service-card">
+            <i class="fas fa-server"></i>
+            <h3>Installation & Configuration</h3>
+            <p>Déploiement d'infrastructures réseau complètes, de la conception à la mise en service.</p>
+            <ul style="margin-top: 1rem; list-style: none;">
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Routeurs & Switches</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Firewalls</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Load Balancers</li>
+            </ul>
+        </div>
+        
+        <div class="service-card">
+            <i class="fas fa-wifi"></i>
+            <h3>Réseaux Sans Fil</h3>
+            <p>Solutions WiFi professionnelles pour une couverture optimale et une mobilité sans faille.</p>
+            <ul style="margin-top: 1rem; list-style: none;">
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> WiFi 6/6E</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Contrôleurs WiFi</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Sites surveys</li>
+            </ul>
+        </div>
+        
+        <div class="service-card">
+            <i class="fas fa-tachometer-alt"></i>
+            <h3>Maintenance & Supervision</h3>
+            <p>Surveillance continue et maintenance préventive pour garantir la disponibilité de votre réseau.</p>
+            <ul style="margin-top: 1rem; list-style: none;">
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Monitoring 24/7</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Dépannage à distance</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Rapports de performance</li>
+            </ul>
+        </div>
+        
+        <div class="service-card">
+            <i class="fas fa-cloud"></i>
+            <h3>Réseaux Cloud & SD-WAN</h3>
+            <p>Architectures réseau modernes pour le cloud et architectures SD-WAN.</p>
+            <ul style="margin-top: 1rem; list-style: none;">
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> SD-WAN</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Cloud Networking</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> VPN & Connectivité</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Technologies -->
+<style>
+    .technologies {
+        background: var(--light-bg);
+        padding: 4rem 5%;
+        text-align: center;
+    }
+    
+    .tech-icons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 3rem;
+        margin-top: 3rem;
+    }
+    
+    .tech-item {
+        text-align: center;
+    }
+    
+    .tech-item img {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 1rem;
+        filter: grayscale(100%);
+        transition: filter 0.3s;
+    }
+    
+    .tech-item:hover img {
+        filter: grayscale(0%);
+    }
+    
+    .certification-badge {
+        display: inline-block;
+        background: var(--secondary-color);
+        color: var(--white);
+        padding: 0.3rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+    }
+    
+    .case-studies {
+        padding: 4rem 5%;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .case-card {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 2rem;
+        background: var(--white);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        margin-bottom: 2rem;
+    }
+    
+    .case-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .case-content {
+        padding: 2rem;
+    }
+    
+    .case-content h3 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+    }
+    
+    .results {
+        display: flex;
+        gap: 2rem;
+        margin-top: 1.5rem;
+    }
+    
+    .result-item {
+        text-align: center;
+    }
+    
+    .result-value {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: var(--secondary-color);
+    }
+    
+    @media (max-width: 768px) {
+        .expertise-hero h1 {
+            font-size: 2.5rem;
+        }
+        
+        .case-card {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="technologies">
+    <h2 class="section-title">Nos Partenaires & Technologies</h2>
+    <div class="tech-icons">
+        <div class="tech-item">
+            <img src="../../images/tech/cisco.png" alt="Cisco">
+            <p>Cisco</p>
+            <span class="certification-badge">CCIE Partner</span>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/juniper.png" alt="Juniper">
+            <p>Juniper</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/fortinet.png" alt="Fortinet">
+            <p>Fortinet</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/paloalto.png" alt="Palo Alto">
+            <p>Palo Alto</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/aruba.png" alt="Aruba">
+            <p>Aruba</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/mikrotik.png" alt="MikroTik">
+            <p>MikroTik</p>
+        </div>
+    </div>
+</section>
+        <!-- Cas d'usage -->
+        <section class="case-studies">
+            <h2 class="section-title">Cas d'Usage</h2>
+            
+            <div class="case-card">
+                <img src="../../images/case-multisite.jpg" alt="Cas multisite">
+                <div class="case-content">
+                    <h3>Interconnexion de 50 sites pour une banque</h3>
+                    <p>Mise en place d'un réseau MPLS sécurisé interconnectant l'ensemble des agences avec le siège, garantissant une disponibilité de 99.99%.</p>
+                    <div class="results">
+                        <div class="result-item">
+                            <div class="result-value">99.99%</div>
+                            <div>Disponibilité</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">-40%</div>
+                            <div>Coûts telecom</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="case-card">
+                <img src="../../images/case-wifi.jpg" alt="Cas WiFi">
+                <div class="case-content">
+                    <h3>Couverture WiFi pour un campus universitaire</h3>
+                    <p>Déploiement d'un réseau WiFi 6 sur 30 bâtiments avec gestion centralisée et authentification unique pour 15,000 utilisateurs.</p>
+                    <div class="results">
+                        <div class="result-item">
+                            <div class="result-value">15,000</div>
+                            <div>Utilisateurs</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">1 Gbps</div>
+                            <div>Débit par zone</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="case-card">
+                <img src="../../images/case-datacenter.jpg" alt="Cas datacenter">
+                <div class="case-content">
+                    <h3>Modernisation du datacenter d'un éditeur logiciel</h3>
+                    <p>Refonte complète de l'architecture réseau du datacenter avec passage en 40GbE et mise en place d'une architecture spine-leaf.</p>
+                    <div class="results">
+                        <div class="result-item">
+                            <div class="result-value">10x</div>
+                            <div>Performance</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">-50%</div>
+                            <div>Latence</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section style="padding: 3rem 5%; text-align: center; background: var(--light-bg);">
+            <h2 class="section-title">Nos Expertises Certifiées</h2>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; max-width: 1000px; margin: 2rem auto;">
+                <div style="background: var(--white); padding: 1.5rem; border-radius: 10px; box-shadow: var(--shadow); min-width: 150px;">
+                    <i class="fas fa-certificate" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                    <h4>CCIE</h4>
+                    <p>Cisco</p>
+                </div>
+                <div style="background: var(--white); padding: 1.5rem; border-radius: 10px; box-shadow: var(--shadow); min-width: 150px;">
+                    <i class="fas fa-certificate" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                    <h4>JNCIP</h4>
+                    <p>Juniper</p>
+                </div>
+                <div style="background: var(--white); padding: 1.5rem; border-radius: 10px; box-shadow: var(--shadow); min-width: 150px;">
+                    <i class="fas fa-certificate" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                    <h4>NSE7</h4>
+                    <p>Fortinet</p>
+                </div>
+                <div style="background: var(--white); padding: 1.5rem; border-radius: 10px; box-shadow: var(--shadow); min-width: 150px;">
+                    <i class="fas fa-certificate" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                    <h4>ACMP</h4>
+                    <p>Aruba</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section style="text-align: center; padding: 4rem 5%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: var(--white);">
+            <h2 style="margin-bottom: 1rem;">Besoin d'une infrastructure réseau fiable ?</h2>
+            <p style="max-width: 600px; margin: 0 auto 2rem;">Nos ingénieurs réseaux sont à votre disposition pour étudier votre projet.</p>
+            <a href="../contact.html" style="background: var(--white); color: var(--primary-color); padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: bold;">Demander une étude</a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Groupe La Passerelle</h3>
+                <p>Votre partenaire de confiance pour la transformation numérique</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Liens Rapides</h3>
+                <ul>
+                    <li><a href="../historique.html">Notre Histoire</a></li>
+                    <li><a href="../equipe.html">Équipe</a></li>
+                    <li><a href="../valeurs.html">Valeurs</a></li>
+                    <li><a href="../recrutement.html">Carrières</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Expertises</h3>
+                <ul>
+                    <li><a href="analyse-donnees.html">Analyse de Données</a></li>
+                    <li><a href="reseaux.html">Réseaux</a></li>
+                    <li><a href="bases-donnees.html">Bases de Données</a></li>
+                    <li><a href="programmation.html">Programmation</a></li>
+                    <li><a href="securite.html">Sécurité</a></li>
+                    <li><a href="intelligence-artificielle.html">IA & Big Data</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> ngoyo puma</p>
+                <p><i class="fas fa-phone"></i> +242067159215</p>
+                <p><i class="fas fa-envelope"></i> edouardpoaty6@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Groupe La Passerelle. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/dark-mode.js"></script>
+    <script>
+        // Gestion du menu actif
+        const currentPage = windopw.location.pathname.split('/').pop();
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        
+        navLinks.forEach(link => {
+            const linkHref = link.getAttribute('href');
+            if (linkHref === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

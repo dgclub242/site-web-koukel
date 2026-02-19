@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligence Artificielle - Groupe La Passerelle</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .expertise-hero {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('../../images/ai-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            padding: 10rem 5% 6rem;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .expertise-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideInLeft 1s ease;
+        }
+        
+        .expertise-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+            animation: slideInRight 1s ease;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .expertise-details {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: var(--secondary-color);
+        }
+        
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb a {
+            color: var(--white);
+            opacity: 0.8;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        
+        .ai-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 3rem 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 15px;
+            color: var(--white);
+        }
+        
+        .ai-stat-item {
+            text-align: center;
+        }
+        
+        .ai-stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        
+        .ai-stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header fixe avec navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="../../index.html">
+                <h1>La Passerelle</h1>
+            </a>
+        </div>
+        <div class="menu-toggle" id="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-menu" id="nav-menu">
+            <li><a href="../../index.html">Accueil</a></li>
+            <li><a href="../historique.html">Notre Histoire</a></li>
+            <li><a href="../equipe.html">Équipe</a></li>
+            <li><a href="../valeurs.html">Valeurs</a></li>
+            <li class="dropdown">
+                <a href="#" class="active">Expertises <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="analyse-donnees.html">Analyse de Données</a></li>
+                    <li><a href="reseaux.html">Réseaux</a></li>
+                    <li><a href="bases-donnees.html">Bases de Données</a></li>
+                    <li><a href="programmation.html">Programmation</a></li>
+                    <li><a href="securite.html">Sécurité</a></li>
+                    <li><a href="intelligence-artificielle.html" class="active">IA & Big Data</a></li>
+                </ul>
+            </li>
+            <li><a href="../actualites.html">Actualités</a></li>
+            <li><a href="../recrutement.html">Carrières</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><button id="dark-mode-toggle" class="theme-btn"><i class="fas fa-moon"></i></button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Hero section -->
+        <section class="expertise-hero">
+            <h1>Intelligence Artificielle & Big Data</h1>
+            <p>Exploitez la puissance de l'IA pour transformer votre entreprise</p>
+            <div class="breadcrumb">
+                <a href="../../index.html">Accueil</a> >
+                <a href="#">Expertises</a> >
+                <span>IA & Big Data</span>
+            </div>
+        </section>
+
+        <!-- Statistiques IA -->
+        <section style="padding: 2rem 5% 0;">
+            <div class="ai-stats">
+                <div class="ai-stat-item">
+                    <div class="ai-stat-number">50+</div>
+                    <div class="ai-stat-label">Projets IA réalisés</div>
+                </div>
+                <div class="ai-stat-item">
+                    <div class="ai-stat-number">15</div>
+                    <div class="ai-stat-label">Data Scientists</div>
+                </div>
+                <div class="ai-stat-item">
+                    <div class="ai-stat-number">92%</div>
+                    <div class="ai-stat-label">Taux de succès</div>
+                </div>
+                <div class="ai-stat-item">
+                    <div class="ai-stat-number">4</div>
+                    <div class="ai-stat-label">Labos R&D</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Introduction -->
+        <section class="expertise-details">
+            <h2 class="section-title">Machine Learning, Deep Learning & IA Générative</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">Nous vous aidons à intégrer l'IA dans vos processus métier pour gagner en efficacité, automatiser les tâches complexes et créer de nouveaux services innovants.</p>
+                <!-- Services -->
+    <div class="service-grid">
+        <div class="service-card">
+            <i class="fas fa-robot"></i>
+            <h3>Machine Learning</h3>
+            <p>Algorithmes d'apprentissage automatique pour la prédiction, la classification et l'optimisation.</p>
+            <ul style="margin-top: 1rem; list-style: none;">
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Régression, classification</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Clustering, réduction dimensionnelle</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Forêts aléatoires, XGBoost</li>
+            </ul>
+        </div>
+        
+        <div class="service-card">
+            <i class="fas fa-brain"></i>
+            <h3>Deep Learning</h3>
+            <p>Réseaux de neurones profonds pour des tâches complexes (vision, NLP, séries temporelles).</p>
+            <ul style="margin-top: 1rem; list-style: none;">
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> CNN (vision par ordinateur)</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> RNN, LSTM (séquences)</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Transformers (NLP)</li>
+            </ul>
+        </div>
+        
+        <div class="service-card">
+            <i class="fas fa-comment-dots"></i>
+            <h3>IA Générative</h3>
+            <p>Génération de texte, d'images, de code avec les modèles les plus récents (LLM).</p>
+            <ul style="margin-top: 1rem; list-style: none;">
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Intégration d'API (GPT-4, Claude)</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Fine-tuning de modèles</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> RAG (Retrieval Augmented Generation)</li>
+            </ul>
+        </div>
+        
+        <div class="service-card">
+            <i class="fas fa-chart-network"></i>
+            <h3>Big Data Analytics</h3>
+            <p>Traitement et analyse de grands volumes de données pour en extraire de la valeur.</p>
+            <ul style="margin-top: 1rem; list-style: none;">
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Data pipelines</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Analyse en temps réel</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Visualisation de données</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Laboratoire de recherche -->
+    <div class="research-lab">
+        <h3 style="font-size: 2rem; margin-bottom: 1rem;">🔬 Notre Laboratoire d'IA</h3>
+        <p style="margin-bottom: 2rem;">Nous investissons 20% de notre temps en R&D pour explorer les dernières avancées en intelligence artificielle et les appliquer à vos projets.</p>
+        <div class="model-showcase">
+            <div class="model-item">
+                <i class="fas fa-language" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                <h4>NLP</h4>
+                <p>Traitement du langage</p>
+            </div>
+            <div class="model-item">
+                <i class="fas fa-eye" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                <h4>Computer Vision</h4>
+                <p>Reconnaissance d'images</p>
+            </div>
+            <div class="model-item">
+                <i class="fas fa-microphone" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                <h4>Speech</h4>
+                <p>Reconnaissance vocale</p>
+            </div>
+            <div class="model-item">
+                <i class="fas fa-chart-line" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                <h4>Time Series</h4>
+                <p>Prédiction temporelle</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technologies -->
+<style>
+    .technologies {
+        background: var(--light-bg);
+        padding: 4rem 5%;
+        text-align: center;
+    }
+    
+    .tech-icons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 3rem;
+        margin-top: 3rem;
+    }
+    
+    .tech-item {
+        text-align: center;
+    }
+    
+    .tech-item img {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 1rem;
+        filter: grayscale(100%);
+        transition: filter 0.3s;
+    }
+    
+    .tech-item:hover img {
+        filter: grayscale(0%);
+    }
+    
+    .case-studies {
+        padding: 4rem 5%;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .case-card {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 2rem;
+        background: var(--white);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        margin-bottom: 2rem;
+    }
+    
+    .case-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .case-content {
+        padding: 2rem;
+    }
+    
+    .case-content h3 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+    }
+    
+    .results {
+        display: flex;
+        gap: 2rem;
+        margin-top: 1.5rem;
+    }
+    
+    .result-item {
+        text-align: center;
+    }
+    
+    .result-value {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: var(--secondary-color);
+    }
+    
+    .framework-badge {
+        background: var(--secondary-color);
+        color: var(--white);
+        padding: 0.2rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        display: inline-block;
+        margin: 0.2rem;
+    }
+    
+    @media (max-width: 768px) {
+        .expertise-hero h1 {
+            font-size: 2.5rem;
+        }
+        
+        .case-card {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="technologies">
+    <h2 class="section-title">Notre Stack IA</h2>
+    
+    <h3 class="tech-category" style="color: var(--primary-color); margin-bottom: 1rem;">Frameworks & Bibliothèques</h3>
+    <div class="tech-icons">
+        <div class="tech-item">
+            <img src="../../images/tech/tensorflow.png" alt="TensorFlow">
+            <p>TensorFlow</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/pytorch.png" alt="PyTorch">
+            <p>PyTorch</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/scikit-learn.png" alt="Scikit-learn">
+            <p>Scikit-learn</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/keras.png" alt="Keras">
+            <p>Keras</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/huggingface.png" alt="Hugging Face">
+            <p>Hugging Face</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/langchain.png" alt="LangChain">
+            <p>LangChain</p>
+        </div>
+    </div>
+    
+    <div style="margin-top: 3rem;">
+        <span class="framework-badge">Python</span>
+        <span class="framework-badge">R</span>
+        <span class="framework-badge">Jupyter</span>
+        <span class="framework-badge">CUDA</span>
+        <span class="framework-badge">ONNX</span>
+        <span class="framework-badge">MLflow</span>
+        <span class="framework-badge">DVC</span>
+    </div>
+</section>
+        <!-- Cas d'usage -->
+        <section class="case-studies">
+            <h2 class="section-title">Cas d'Usage IA</h2>
+            
+            <div class="case-card">
+                <img src="../../images/case-chatbot.jpg" alt="Cas chatbot">
+                <div class="case-content">
+                    <h3>Assistant virtuel intelligent pour service client</h3>
+                    <p>Développement d'un chatbot basé sur GPT pour traiter 80% des demandes clients en automatique, avec transfert vers conseiller humain si nécessaire.</p>
+                    <div class="results">
+                        <div class="result-item">
+                            <div class="result-value">80%</div>
+                            <div>Automatisation</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">24/7</div>
+                            <div>Disponibilité</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="case-card">
+                <img src="../../images/case-vision.jpg" alt="Cas vision">
+                <div class="case-content">
+                    <h3>Contrôle qualité automatisé par vision</h3>
+                    <p>Mise en place d'un système de deep learning pour détecter les défauts sur une chaîne de production, avec une précision de 99.5%.</p>
+                    <div class="results">
+                        <div class="result-item">
+                            <div class="result-value">99.5%</div>
+                            <div>Précision</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">-70%</div>
+                            <div>Défauts livrés</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="case-card">
+                <img src="../../images/case-predictive.jpg" alt="Cas maintenance">
+                <div class="case-content">
+                    <h3>Maintenance prédictive pour équipements industriels</h3>
+                    <p>Algorithmes de machine learning pour prédire les pannes d'équipements et optimiser la maintenance, réduisant les arrêts de production.</p>
+                    <div class="results">
+                        <div class="result-item">
+                            <div class="result-value">-45%</div>
+                            <div>Temps d'arrêt</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">+30%</div>
+                            <div>Durée de vie</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="case-card">
+                <img src="../../images/case-recommandation.jpg" alt="Cas recommandation">
+                <div class="case-content">
+                    <h3>Système de recommandation e-commerce</h3>
+                    <p>Moteur de recommandation personnalisé basé sur le comportement utilisateur, augmentant le panier moyen.</p>
+                    <div class="results">
+                        <div class="result-item">
+                            <div class="result-value">+35%</div>
+                            <div>Panier moyen</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">+50%</div>
+                            <div>Taux de clic</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pipeline IA -->
+        <section style="padding: 4rem 5%; background: var(--light-bg);">
+            <div style="max-width: 1200px; margin: 0 auto;">
+                <h2 class="section-title">Notre Pipeline IA</h2>
+                <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: 3rem;">
+                    <div style="text-align: center;">
+                        <div style="background: var(--secondary-color); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: var(--white;);">1</div>
+                        <h4>Collecte</h4>
+                        <p style="color: var(--text-light);">Données brutes</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: var(--secondary-color); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: var(--white;);">2</div>
+                        <h4>Prétraitement</h4>
+                        <p style="color: var(--text-light);">Nettoyage, normalisation</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: var(--secondary-color); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: var(--white;);">3</div>
+                        <h4>Modélisation</h4>
+                        <p style="color: var(--text-light);">Entraînement, validation</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: var(--secondary-color); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: var(--white;);">4</div>
+                        <h4>Déploiement</h4>
+                        <p style="color: var(--text-light);">API, intégration</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: var(--secondary-color); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: var(--white;);">5</div>
+                        <h4>Monitoring</h4>
+                        <p style="color: var(--text-light);">Suivi performance</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section style="text-align: center; padding: 4rem 5%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: var(--white);">
+            <h2 style="margin-bottom: 1rem;">Exploitez le potentiel de l'IA</h2>
+            <p style="max-width: 600px; margin: 0 auto 2rem;">Que vous ayez une idée ou un besoin spécifique, notre équipe de data scientists et d'ingénieurs IA peut vous aider.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="../contact.html" style="background: var(--white); color: var(--primary-color); padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: bold;">Lancer un projet IA</a>
+                <a href="#" style="background: transparent; color: var(--white); padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: bold; border: 2px solid var(--white);">Télécharger notre livre blanc</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Groupe La Passerelle</h3>
+                <p>Votre partenaire de confiance pour la transformation numérique</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Liens Rapides</h3>
+                <ul>
+                    <li><a href="../historique.html">Notre Histoire</a></li>
+                    <li><a href="../equipe.html">Équipe</a></li>
+                    <li><a href="../valeurs.html">Valeurs</a></li>
+                    <li><a href="../recrutement.html">Carrières</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Expertises</h3>
+                <ul>
+                    <li><a href="analyse-donnees.html">Analyse de Données</a></li>
+                    <li><a href="reseaux.html">Réseaux</a></li>
+                    <li><a href="bases-donnees.html">Bases de Données</a></li>
+                    <li><a href="programmation.html">Programmation</a></li>
+                    <li><a href="securite.html">Sécurité</a></li>
+                    <li><a href="intelligence-artificielle.html">IA & Big Data</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> ngoyo puma</p>
+                <p><i class="fas fa-phone"></i> +242067159214</p>
+                <p><i class="fas fa-envelope"></i> edouardpoaty6@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Groupe La Passerelle. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/dark-mode.js"></script>
+    <script>
+        // Gestion du menu actif
+        const currentPage = window.location.pathname.split('/').pop();
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        
+        navLinks.forEach(link => {
+            const linkHref = link.getAttribute('href');
+            if (linkHref === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

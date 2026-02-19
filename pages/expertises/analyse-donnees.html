@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse de Données - Groupe La Passerelle</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .expertise-hero {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('../../images/data-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            padding: 10rem 5% 6rem;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .expertise-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideInLeft 1s ease;
+        }
+        
+        .expertise-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+            animation: slideInRight 1s ease;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .expertise-details {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: var(--secondary-color);
+        }
+        
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb a {
+            color: var(--white);
+            opacity: 0.8;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header fixe avec navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="../../index.html">
+                <h1>La Passerelle</h1>
+            </a>
+        </div>
+        <div class="menu-toggle" id="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-menu" id="nav-menu">
+            <li><a href="../../index.html">Accueil</a></li>
+            <li><a href="../historique.html">Notre Histoire</a></li>
+            <li><a href="../equipe.html">Équipe</a></li>
+            <li><a href="../valeurs.html">Valeurs</a></li>
+            <li class="dropdown">
+                <a href="#" class="active">Expertises <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="analyse-donnees.html" class="active">Analyse de Données</a></li>
+                    <li><a href="reseaux.html">Réseaux</a></li>
+                    <li><a href="bases-donnees.html">Bases de Données</a></li>
+                    <li><a href="programmation.html">Programmation</a></li>
+                    <li><a href="securite.html">Sécurité</a></li>
+                    <li><a href="intelligence-artificielle.html">IA & Big Data</a></li>
+                </ul>
+            </li>
+            <li><a href="../actualites.html">Actualités</a></li>
+            <li><a href="../recrutement.html">Carrières</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><button id="dark-mode-toggle" class="theme-btn"><i class="fas fa-moon"></i></button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Hero section -->
+        <section class="expertise-hero">
+            <h1>Analyse de Données</h1>
+            <p>Transformez vos données en décisions stratégiques</p>
+            <div class="breadcrumb">
+                <a href="../../index.html">Accueil</a> >
+                <a href="#">Expertises</a> >
+                <span>Analyse de Données</span>
+            </div>
+        </section>
+
+        <!-- Introduction -->
+        <section class="expertise-details">
+            <h2 class="section-title">Statistiques, Big Data & Business Intelligence</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">Nous vous aidons à exploiter la puissance de vos données pour prendre les meilleures décisions et créer de la valeur.</p>
+                <!-- Services -->
+    <div class="service-grid">
+        <div class="service-card">
+            <i class="fas fa-chart-pie"></i>
+            <h3>Business Intelligence</h3>
+            <p>Tableaux de bord interactifs, reporting automatisé et analyse décisionnelle pour piloter votre activité en temps réel.</p>
+            <ul style="margin-top: 1rem; list-style: none;">
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Power BI, Tableau, Qlik</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Data Visualization</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> KPIs personnalisés</li>
+            </ul>
+        </div>
+        
+        <div class="service-card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Statistiques Avancées</h3>
+            <p>Analyses prédictives, tests statistiques et modélisation pour anticiper les tendances et optimiser vos processus.</p>
+            <ul style="margin-top: 1rem; list-style: none;">
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> R, Python, SAS</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Modèles prédictifs</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Analyses multivariées</li>
+            </ul>
+        </div>
+        
+        <div class="service-card">
+            <i class="fas fa-database"></i>
+            <h3>Big Data</h3>
+            <p>Traitement et analyse de volumes massifs de données pour en extraire des insights pertinents et exploitables.</p>
+            <ul style="margin-top: 1rem; list-style: none;">
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Hadoop, Spark</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Data Lakes</li>
+                <li><i class="fas fa-check" style="color: var(--secondary-color);"></i> Streaming analytics</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Technologies -->
+<style>
+    .technologies {
+        background: var(--light-bg);
+        padding: 4rem 5%;
+        text-align: center;
+    }
+    
+    .tech-icons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 3rem;
+        margin-top: 3rem;
+    }
+    
+    .tech-item {
+        text-align: center;
+    }
+    
+    .tech-item img {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 1rem;
+        filter: grayscale(100%);
+        transition: filter 0.3s;
+    }
+    
+    .tech-item:hover img {
+        filter: grayscale(0%);
+    }
+    
+    .case-studies {
+        padding: 4rem 5%;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .case-card {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 2rem;
+        background: var(--white);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        margin-bottom: 2rem;
+    }
+    
+    .case-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .case-content {
+        padding: 2rem;
+    }
+    
+    .case-content h3 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+    }
+    
+    .results {
+        display: flex;
+        gap: 2rem;
+        margin-top: 1.5rem;
+    }
+    
+    .result-item {
+        text-align: center;
+    }
+    
+    .result-value {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: var(--secondary-color);
+    }
+    
+    @media (max-width: 768px) {
+        .expertise-hero h1 {
+            font-size: 2.5rem;
+        }
+        
+        .case-card {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="technologies">
+    <h2 class="section-title">Nos Technologies</h2>
+    <div class="tech-icons">
+        <div class="tech-item">
+            <img src="../../images/tech/python.png" alt="Python">
+            <p>Python</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/r.png" alt="R">
+            <p>R</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/powerbi.png" alt="Power BI">
+            <p>Power BI</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/tableau.png" alt="Tableau">
+            <p>Tableau</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/spark.png" alt="Spark">
+            <p>Spark</p>
+        </div>
+        <div class="tech-item">
+            <img src="../../images/tech/hadoop.png" alt="Hadoop">
+            <p>Hadoop</p>
+        </div>
+    </div>
+</section>
+        <!-- Cas d'usage -->
+        <section class="case-studies">
+            <h2 class="section-title">Cas d'Usage</h2>
+            
+            <div class="case-card">
+                <img src="../../images/case-retail.jpg" alt="Cas retail">
+                <div class="case-content">
+                    <h3>Optimisation des stocks pour un leader du retail</h3>
+                    <p>Mise en place d'un algorithme de prévision des ventes permettant de réduire les ruptures de stock de 35% et d'optimiser les niveaux d'inventaire.</p>
+                    <div class="results">
+                        <div class="result-item">
+                            <div class="result-value">-35%</div>
+                            <div>Ruptures stock</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">+22%</div>
+                            <div>Chiffre d'affaires</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="case-card">
+                <img src="../../images/case-bank.jpg" alt="Cas banque">
+                <div class="case-content">
+                    <h3>Détection de la fraude bancaire</h3>
+                    <p>Développement de modèles de machine learning pour identifier en temps réel les transactions frauduleuses avec une précision de 98%.</p>
+                    <div class="results">
+                        <div class="result-item">
+                            <div class="result-value">98%</div>
+                            <div>Précision</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">€2M</div>
+                            <div>Économies/an</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section style="text-align: center; padding: 4rem 5%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: var(--white);">
+            <h2 style="margin-bottom: 1rem;">Prêt à exploiter vos données ?</h2>
+            <p style="max-width: 600px; margin: 0 auto 2rem;">Nos experts en data sont là pour vous accompagner dans votre projet.</p>
+            <a href="../contact.html" style="background: var(--white); color: var(--primary-color); padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: bold;">Demander un devis</a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Groupe La Passerelle</h3>
+                <p>Votre partenaire de confiance pour la transformation numérique</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Liens Rapides</h3>
+                <ul>
+                    <li><a href="../historique.html">Notre Histoire</a></li>
+                    <li><a href="../equipe.html">Équipe</a></li>
+                    <li><a href="../valeurs.html">Valeurs</a></li>
+                    <li><a href="../recrutement.html">Carrières</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Expertises</h3>
+                <ul>
+                    <li><a href="analyse-donnees.html">Analyse de Données</a></li>
+                    <li><a href="reseaux.html">Réseaux</a></li>
+                    <li><a href="bases-donnees.html">Bases de Données</a></li>
+                    <li><a href="programmation.html">Programmation</a></li>
+                    <li><a href="securite.html">Sécurité</a></li>
+                    <li><a href="intelligence-artificielle.html">IA & Big Data</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Rue de l'Innovation, 75001 Paris</p>
+                <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+                <p><i class="fas fa-envelope"></i> contact@groupe-passerelle.fr</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Groupe La Passerelle. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/dark-mode.js"></script>
+    <script>
+        // Gestion du menu actif
+        const currentPage = window.location.pathname.split('/').pop();
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        
+        navLinks.forEach(link => {
+            const linkHref = link.getAttribute('href');
+            if (linkHref === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

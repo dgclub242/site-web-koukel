@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notre Équipe - Groupe La Passerelle</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .team-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .team-card:hover .team-social {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .team-image {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .team-card:hover .team-image img {
+            transform: scale(1.1);
+        }
+        
+        .team-social {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+        }
+        
+        .team-social a {
+            color: var(--white);
+            font-size: 1.2rem;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        
+        .team-social a:hover {
+            background: var(--secondary-color);
+        }
+        
+        .team-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .team-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-info .position {
+            color: var(--secondary-color);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        .team-info .bio {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .expertise-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        
+        .expertise-tags span {
+            background: var(--light-bg);
+            color: var(--text-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .leadership-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+        
+        .values-banner {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .value-item {
+            text-align: center;
+        }
+        
+        .value-item i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .join-team-cta {
+            background: var(--light-bg);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: transform 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <h1>La Passerelle</h1>
+        </div>
+        <div class="menu-toggle" id="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-menu" id="nav-menu">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="historique.html">Notre Histoire</a></li>
+            <li><a href="equipe.html" class="active">Équipe</a></li>
+            <li><a href="valeurs.html">Valeurs</a></li>
+            <li class="dropdown">
+                <a href="#">Expertises <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="expertises/analyse-donnees.html">Analyse de Données</a></li>
+                    <li><a href="expertises/reseaux.html">Réseaux</a></li>
+                    <li><a href="expertises/bases-donnees.html">Bases de Données</a></li>
+                    <li><a href="expertises/programmation.html">Programmation</a></li>
+                    <li><a href="expertises/securite.html">Sécurité</a></li>
+                    <li><a href="expertises/intelligence-artificielle.html">IA & Big Data</a></li>
+                </ul>
+            </li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="recrutement.html">Carrières</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><button id="dark-mode-toggle" class="theme-btn"><i class="fas fa-moon"></i></button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="page-header">
+            <h1>Notre Équipe</h1>
+            <p>Des experts passionnés au service de votre réussite</p>
+        </div>
+
+        <!-- Direction -->
+        <section class="leadership-section">
+            <h2 style="margin-bottom: 2rem;">La Direction</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto;">
+                <div style="text-align: center;">
+                    <img src="../images/leader1.jpg" alt="Marc Dubois" style="width: 150px; height: 150px; border-radius: 50%; margin-bottom: 1rem; border: 3px solid var(--white);">
+                    <h3>Marc Dubois</h3>
+                    <p>Président Directeur Général</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="../images/leader2.jpg" alt="Sophie Martin" style="width: 150px; height: 150px; border-radius: 50%; margin-bottom: 1rem; border: 3px solid var(--white);">
+                    <h3>Sophie Martin</h3>
+                    <p>Directrice Technique</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="../images/leader3.jpg" alt="Thomas Bernard" style="width: 150px; height: 150px; border-radius: 50%; margin-bottom: 1rem; border: 3px solid var(--white);">
+                    <h3>Thomas Bernard</h3>
+                    <p>Directeur Commercial</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Équipe par pôle -->
+        <section style="padding: 4rem 5%;">
+            <h2 class="section-title">Nos Experts</h2>
+            
+            <div class="team-grid">
+                <!-- Data & IA -->
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="../images/team-data1.jpg" alt="Julie Lambert">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Julie Lambert</h3>
+                        <p class="position">Lead Data Scientist</p>
+                        <p class="bio">Docteure en intelligence artificielle, 8 ans d'expérience dans le machine learning et le deep learning.</p>
+                        <div class="expertise-tags">
+                            <span>Machine Learning</span>
+                            <span>Python</span>
+                            <span>TensorFlow</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="../images/team-data2.jpg" alt="Alexandre Petit">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Alexandre Petit</h3>
+                        <p class="position">Architecte Big Data</p>
+                        <p class="bio">Expert en architectures distribuées et traitement de données massives (Hadoop, Spark).</p>
+                        <div class="expertise-tags">
+                            <span>Hadoop</span>
+                            <span>Spark</span>
+                            <span>Kafka</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Réseaux -->
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="../images/team-network1.jpg" alt="Karim Benali">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Karim Benali</h3>
+                        <p class="position">Ingénieur Réseaux Senior</p>
+                        <p class="bio">CCIE certifié, spécialiste des architectures réseau complexes et de la virtualisation.</p>
+                        <div class="expertise-tags">
+                            <span>Cisco</span>
+                            <span>Juniper</span>
+                            <span>SD-WAN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sécurité -->
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="../images/team-security1.jpg" alt="Claire Moreau">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Claire Moreau</h3>
+                        <p class="position">Responsable Cybersécurité</p>
+                        <p class="bio">Experte en sécurité offensive et défensive, audit et conformité (ISO 27001, RGPD).</p>
+                        <div class="expertise-tags">
+                            <span>Pentest</span>
+                            <span>ISO 27001</span>
+                            <span>Forensic</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Développement -->
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="../images/team-dev1.jpg" alt="Lucas Bernard">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Lucas Bernard</h3>
+                        <p class="position">Lead Developer Full Stack</p>
+                        <p class="bio">Passionné par les architectures modernes et les frameworks JavaScript.</p>
+                        <div class="expertise-tags">
+                            <span>React</span>
+                            <span>Node.js</span>
+                            <span>TypeScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bases de données -->
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="../images/team-db1.jpg" alt="Marie Chen">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Marie Chen</h3>
+                        <p class="position">Administratrice Bases de Données</p>
+                        <p class="bio">Experte en optimisation SQL et en bases NoSQL (MongoDB, Cassandra).</p>
+                        <div class="expertise-tags">
+                            <span>Oracle</span>
+                            <span>MongoDB</span>
+                            <span>PostgreSQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nos valeurs en équipe -->
+        <section class="values-banner">
+            <div class="value-item">
+                <i class="fas fa-users"></i>
+                <h4>Collaboration</h4>
+                <p>120 experts qui travaillent ensemble</p>
+            </div>
+            <div class="value-item">
+                <i class="fas fa-lightbulb"></i>
+                <h4>Innovation</h4>
+                <p>15 projets R&D chaque année</p>
+            </div>
+            <div class="value-item">
+                <i class="fas fa-heart"></i>
+                <h4>Bien-être</h4>
+                <p>92% de satisfaction en interne</p>
+            </div>
+        </section>
+
+        <!-- CTA Recrutement -->
+        <section class="join-team-cta">
+            <h2>Rejoignez l'aventure !</h2>
+            <p style="max-width: 600px; margin: 1rem auto;">Vous êtes passionné par les nouvelles technologies ? Vous souhaitez rejoindre une équipe dynamique et innovante ?</p>
+            <a href="recrutement.html" class="cta-button">Voir nos offres d'emploi</a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Groupe La Passerelle</h3>
+                <p>Votre partenaire de confiance pour la transformation numérique</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Liens Rapides</h3>
+                <ul>
+                    <li><a href="historique.html">Notre Histoire</a></li>
+                    <li><a href="equipe.html">Équipe</a></li>
+                    <li><a href="recrutement.html">Carrières</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> ngoyo puma
+                <p><i class="fas fa-phone"></i> +242067159214<p><i class="fas fa-envelope"></i> edouardpoaty6@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Groupe La Passerelle. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/dark-mode.js"></script>
+</body>
+</html>

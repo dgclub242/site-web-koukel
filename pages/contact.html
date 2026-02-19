@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Groupe La Passerelle</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .contact-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 8rem 5% 4rem;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .contact-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 5%;
+        }
+        
+        .contact-info {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .info-card {
+            text-align: center;
+            padding: 2rem;
+            border-bottom: 1px solid var(--light-bg);
+        }
+        
+        .info-card:last-child {
+            border-bottom: none;
+        }
+        
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .info-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .info-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .contact-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--light-bg);
+            border-radius: 5px;
+            background: var(--white);
+            color: var(--text-color);
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+        
+        .form-group.checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-group.checkbox input {
+            width: auto;
+        }
+        
+        .form-group.checkbox label {
+            margin-bottom: 0;
+        }
+        
+        .submit-btn {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background: var(--primary-color);
+        }
+        
+        .map-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 5%;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .error {
+            border-color: #e74c3c !important;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="../index.html">
+                <h1>La Passerelle</h1>
+            </a>
+        </div>
+        <div class="menu-toggle" id="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-menu" id="nav-menu">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="historique.html">Notre Histoire</a></li>
+            <li><a href="equipe.html">Équipe</a></li>
+            <li><a href="valeurs.html">Valeurs</a></li>
+            <li class="dropdown">
+                <a href="#">Expertises <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="expertises/analyse-donnees.html">Analyse de Données</a></li>
+                    <li><a href="expertises/reseaux.html">Réseaux</a></li>
+                    <li><a href="expertises/bases-donnees.html">Bases de Données</a></li>
+                    <li><a href="expertises/programmation.html">Programmation</a></li>
+                    <li><a href="expertises/securite.html">Sécurité</a></li>
+                    <li><a href="expertises/intelligence-artificielle.html">IA & Big Data</a></li>
+                </ul>
+            </li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="recrutement.html">Carrières</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+            <li><button id="dark-mode-toggle" class="theme-btn"><i class="fas fa-moon"></i></button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Header -->
+        <section class="contact-header">
+            <h1>Contactez-nous</h1>
+            <p>Une question ? Un projet ? N'hésitez pas à nous contacter, notre équipe vous répondra dans les plus brefs délais.</p>
+        </section>
+        <div class="contact-container">
+    <!-- Informations de contact -->
+    <div class="contact-info">
+        <div class="info-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Adresse</h3>
+            <p>123 Rue de l'Innovation<br>75001 Paris, France</p>
+        </div>
+        
+        <div class="info-card">
+            <i class="fas fa-phone"></i>
+            <h3>Téléphone</h3>
+            <p>+33 1 23 45 67 89</p>
+        </div>
+        
+        <div class="info-card">
+            <i class="fas fa-envelope"></i>
+            <h3>Email</h3>
+            <p>contact@groupe-passerelle.fr</p>
+        </div>
+        
+        <div class="info-card">
+            <i class="fas fa-clock"></i>
+            <h3>Horaires</h3>
+            <p>Lundi - Vendredi<br>9h00 - 18h00</p>
+        </div>
+        
+        <div class="info-card">
+            <h3>Suivez-nous</h3>
+            <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
+                <a href="#" style="color: var(--text-color); font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
+                <a href="#" style="color: var(--text-color); font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+                <a href="#" style="color: var(--text-color); font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                <a href="#" style="color: var(--text-color); font-size: 1.5rem;"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formulaire de contact -->
+    <form class="contact-form" id="contact-form">
+        <h2 style="color: var(--primary-color); margin-bottom: 2rem;">Envoyez-nous un message</h2>
+        
+        <div class="form-group">
+            <label for="name">Nom complet *</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="phone">Téléphone</label>
+            <input type="tel" id="phone" name="phone">
+        </div>
+        
+        <div class="form-group">
+            <label for="subject">Sujet *</label>
+            <select id="subject" name="subject" required>
+                <option value="">Sélectionnez un sujet</option>
+                <option value="devis">Demande de devis</option>
+                <option value="info">Information générale</option>
+                <option value="support">Support technique</option>
+                <option value="recrutement">Recrutement</option>
+                <option value="partenariat">Partenariat</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+        </div>
+        
+        <div class="form-group checkbox">
+            <input type="checkbox" id="consent" required>
+            <label for="consent">J'accepte que mes données soient traitées pour répondre à ma demande *</label>
+        </div>
+        
+        <button type="submit" class="submit-btn">Envoyer le message</button>
+    </form>
+</div>
+        <!-- Carte -->
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.9916256937595!2d2.292292615509614!3d48.85837007928746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee380ef7e0!2sTour%20Eiffel!5e0!3m2!1sfr!2sfr!4v1647892741235!5m2!1sfr!2sfr" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Groupe La Passerelle</h3>
+                <p>Votre partenaire de confiance pour la transformation numérique</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Liens Rapides</h3>
+                <ul>
+                    <li><a href="historique.html">Notre Histoire</a></li>
+                    <li><a href="equipe.html">Équipe</a></li>
+                    <li><a href="valeurs.html">Valeurs</a></li>
+                    <li><a href="recrutement.html">Carrières</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Expertises</h3>
+                <ul>
+                    <li><a href="expertises/analyse-donnees.html">Analyse de Données</a></li>
+                    <li><a href="expertises/reseaux.html">Réseaux</a></li>
+                    <li><a href="expertises/bases-donnees.html">Bases de Données</a></li>
+                    <li><a href="expertises/programmation.html">Programmation</a></li>
+                    <li><a href="expertises/securite.html">Sécurité</a></li>
+                    <li><a href="expertises/intelligence-artificielle.html">IA & Big Data</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> ngoyo puma</p>
+                <p><i class="fas fa-phone"></i> +242067159214</p>
+                <p><i class="fas fa-envelope"></i> edouardpoaty6@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Groupe La Passerelle. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/dark-mode.js"></script>
+    <script src="../js/form-validation.js"></script>
+    <script>
+        // Récupérer l'offre d'emploi depuis l'URL si présent
+        const urlParams = new URLSearchParams(window.location.search);
+        const jobParam = urlParams.get('job');
+        
+        if (jobParam) {
+            const subjectSelect = document.getElementById('subject');
+            const jobTitles = {
+                'data-scientist': 'Candidature - Data Scientist Senior',
+                'ingenieur-reseaux': 'Candidature - Ingénieur Réseaux',
+                'fullstack': 'Candidature - Développeur Full Stack',
+                'securite': 'Candidature - Consultant Cybersécurité',
+                'dba': 'Candidature - Administrateur Bases de Données'
+            };
+            
+            if (jobTitles[jobParam]) {
+                // Ajouter une option spécifique
+                const option = document.createElement('option');
+                option.value = 'candidature';
+                option.text = jobTitles[jobParam];
+                option.selected = true;
+                subjectSelect.appendChild(option);
+            }
+        }
+    </script>
+</body>
+</html>

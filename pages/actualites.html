@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualités - Groupe La Passerelle</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .news-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 8rem 5% 4rem;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .news-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .news-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .news-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 5%;
+        }
+        
+        .featured-article {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .featured-article img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .featured-content {
+            padding: 2rem;
+        }
+        
+        .featured-content h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin: 1rem 0;
+        }
+        
+        .article-meta {
+            display: flex;
+            gap: 2rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .article-meta i {
+            margin-right: 0.3rem;
+            color: var(--secondary-color);
+        }
+        
+        .category-tag {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .news-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .news-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .news-card-content {
+            padding: 1.5rem;
+        }
+        
+        .news-card-content h3 {
+            color: var(--primary-color);
+            margin: 0.5rem 0;
+            font-size: 1.2rem;
+        }
+        
+        .sidebar {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar-widget {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--light-bg);
+        }
+        
+        .sidebar-widget:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .sidebar-widget h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .sidebar-widget h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary-color);
+        }
+        
+        .category-list {
+            list-style: none;
+        }
+        
+        .category-list li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .category-list a {
+            color: var(--text-color);
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            transition: color 0.3s;
+        }
+        
+        .category-list a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .recent-post {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--light-bg);
+        }
+        
+        .recent-post:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .recent-post img {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        
+        .recent-post-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .recent-post-info a {
+            color: var(--text-color);
+            text-decoration: none;
+        }
+        
+        .recent-post-info a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .recent-post-info .date {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .newsletter-form input {
+            padding: 0.8rem;
+            border: 1px solid var(--light-bg);
+            border-radius: 5px;
+            background: var(--white);
+            color: var(--text-color);
+        }
+        
+        .newsletter-form button {
+            padding: 0.8rem;
+            background: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background: var(--primary-color);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 3rem 0;
+        }
+        
+        .pagination a {
+            padding: 0.5rem 1rem;
+            background: var(--white);
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+        
+        .pagination a:hover,
+        .pagination a.active {
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+        
+        @media (max-width: 992px) {
+            .news-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-article img {
+                height: 250px;
+            }
+            
+            .featured-content h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="../index.html">
+                <h1>La Passerelle</h1>
+            </a>
+        </div>
+        <div class="menu-toggle" id="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-menu" id="nav-menu">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="historique.html">Notre Histoire</a></li>
+            <li><a href="equipe.html">Équipe</a></li>
+            <li><a href="valeurs.html">Valeurs</a></li>
+            <li class="dropdown">
+                <a href="#">Expertises <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="expertises/analyse-donnees.html">Analyse de Données</a></li>
+                    <li><a href="expertises/reseaux.html">Réseaux</a></li>
+                    <li><a href="expertises/bases-donnees.html">Bases de Données</a></li>
+                    <li><a href="expertises/programmation.html">Programmation</a></li>
+                    <li><a href="expertises/securite.html">Sécurité</a></li>
+                    <li><a href="expertises/intelligence-artificielle.html">IA & Big Data</a></li>
+                </ul>
+            </li>
+            <li><a href="actualites.html" class="active">Actualités</a></li>
+            <li><a href="recrutement.html">Carrières</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><button id="dark-mode-toggle" class="theme-btn"><i class="fas fa-moon"></i></button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Header -->
+        <section class="news-header">
+            <h1>Actualités & Technologies</h1>
+            <p>Restez informé des dernières innovations du numérique et suivez la vie du Groupe La Passerelle</p>
+        </section>
+
+        <div class="news-container">
+            <!-- Articles principaux -->
+            <div class="news-main">
+                <!-- Article à la une -->
+                <article class="featured-article">
+                    <img src="../images/news-featured.jpg" alt="Article à la une">
+                    <div class="featured-content">
+                        <span class="category-tag">Intelligence Artificielle</span>
+                        <h2>L'IA générative révolutionne le développement logiciel</h2>
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 15 Mars 2024</span>
+                            <span><i class="far fa-user"></i> Par Marc Dubois</span>
+                            <span><i class="far fa-comment"></i> 12 commentaires</span>
+                        </div>
+                        <p>Découvrez comment les nouveaux modèles d'IA générative comme GPT-4 et Claude transforment la façon dont nous concevons, développons et testons les applications. Une révolution qui promet de diviser par deux les temps de développement tout en améliorant la qualité du code...</p>
+                        <a href="#" class="read-more" style="display: inline-block; margin-top: 1rem;">Lire l'article complet <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                    <!-- Grille d'articles -->
+    <div class="news-grid">
+        <article class="news-card">
+            <img src="../images/news-cyber.jpg" alt="Cybersécurité">
+            <div class="news-card-content">
+                <span class="category-tag">Cybersécurité</span>
+                <h3><a href="#" style="color: inherit; text-decoration: none;">Nouvelles menaces : comment protéger votre entreprise</a></h3>
+                <div class="article-meta">
+                    <span><i class="far fa-calendar"></i> 10 Mars 2024</span>
+                </div>
+                <p>Analyse des dernières tendances en matière de cyberattaques et bonnes pratiques pour renforcer votre sécurité...</p>
+                <a href="#" class="read-more">Lire la suite</a>
+            </div>
+        </article>
+
+        <article class="news-card">
+            <img src="../images/news-bigdata.jpg" alt="Big Data">
+            <div class="news-card-content">
+                <span class="category-tag">Big Data</span>
+                <h3><a href="#" style="color: inherit; text-decoration: none;">Le Big Data au service de la santé</a></h3>
+                <div class="article-meta">
+                    <span><i class="far fa-calendar"></i> 5 Mars 2024</span>
+                </div>
+                <p>Comment l'analyse de données révolutionne la recherche médicale et améliore la prise en charge des patients...</p>
+                <a href="#" class="read-more">Lire la suite</a>
+            </div>
+        </article>
+
+        <article class="news-card">
+            <img src="../images/news-cloud.jpg" alt="Cloud">
+            <div class="news-card-content">
+                <span class="category-tag">Cloud</span>
+                <h3><a href="#" style="color: inherit; text-decoration: none;">Migration cloud : les bonnes pratiques</a></h3>
+                <div class="article-meta">
+                    <span><i class="far fa-calendar"></i> 28 Fév 2024</span>
+                </div>
+                <p>Guide complet pour une migration réussie vers le cloud, avec les pièges à éviter et les stratégies gagnantes...</p>
+                <a href="#" class="read-more">Lire la suite</a>
+            </div>
+        </article>
+
+        <article class="news-card">
+            <img src="../images/news-devops.jpg" alt="DevOps">
+            <div class="news-card-content">
+                <span class="category-tag">DevOps</span>
+                <h3><a href="#" style="color: inherit; text-decoration: none;">DevOps : tendances 2024 à suivre</a></h3>
+                <div class="article-meta">
+                    <span><i class="far fa-calendar"></i> 20 Fév 2024</span>
+                </div>
+                <p>Les pratiques DevOps évoluent rapidement. Découvrez les tendances qui façonneront l'année 2024...</p>
+                <a href="#" class="read-more">Lire la suite</a>
+            </div>
+        </article>
+
+        <article class="news-card">
+            <img src="../images/news-rgpd.jpg" alt="RGPD">
+            <div class="news-card-content">
+                <span class="category-tag">Conformité</span>
+                <h3><a href="#" style="color: inherit; text-decoration: none;">RGPD 5 ans après : quel bilan ?</a></h3>
+                <div class="article-meta">
+                    <span><i class="far fa-calendar"></i> 15 Fév 2024</span>
+                </div>
+                <p>Retour sur 5 années d'application du RGPD en Europe : impacts, évolutions et perspectives...</p>
+                <a href="#" class="read-more">Lire la suite</a>
+            </div>
+        </article>
+
+        <article class="news-card">
+            <img src="../images/news-blockchain.jpg" alt="Blockchain">
+            <div class="news-card-content">
+                <span class="category-tag">Blockchain</span>
+                <h3><a href="#" style="color: inherit; text-decoration: none;">La blockchain au-delà des cryptomonnaies</a></h3>
+                <div class="article-meta">
+                    <span><i class="far fa-calendar"></i> 10 Fév 2024</span>
+                </div>
+                <p>Les applications concrètes de la blockchain dans l'industrie, la logistique et les services financiers...</p>
+                <a href="#" class="read-more">Lire la suite</a>
+            </div>
+        </article>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        <a href="#" class="active">1</a>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a href="#">4</a>
+        <a href="#">5</a>
+        <a href="#"><i class="fas fa-chevron-right"></i></a>
+    </div>
+</div>
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-widget">
+                    <h3>Catégories</h3>
+                    <ul class="category-list">
+                        <li><a href="#">Intelligence Artificielle <span>(12)</span></a></li>
+                        <li><a href="#">Cybersécurité <span>(8)</span></a></li>
+                        <li><a href="#">Big Data <span>(6)</span></a></li>
+                        <li><a href="#">Cloud Computing <span>(5)</span></a></li>
+                        <li><a href="#">Développement <span>(10)</span></a></li>
+                        <li><a href="#">Réseaux <span>(4)</span></a></li>
+                        <li><a href="#">Bases de données <span>(7)</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>Articles récents</h3>
+                    <div class="recent-post">
+                        <img src="../images/thumb-ai.jpg" alt="IA">
+                        <div class="recent-post-info">
+                            <h4><a href="#">Les tendances 2024 en matière d'IA</a></h4>
+                            <div class="date">15 Mars 2024</div>
+                        </div>
+                    </div>
+                    <div class="recent-post">
+                        <img src="../images/thumb-secu.jpg" alt="Sécurité">
+                        <div class="recent-post-info">
+                            <h4><a href="#">Comment sécuriser votre réseau d'entreprise</a></h4>
+                            <div class="date">10 Mars 2024</div>
+                        </div>
+                    </div>
+                    <div class="recent-post">
+                        <img src="../images/thumb-sql.jpg" alt="SQL">
+                        <div class="recent-post-info">
+                            <h4><a href="#">SQL vs NoSQL : lequel choisir ?</a></h4>
+                            <div class="date">5 Mars 2024</div>
+                        </div>
+                    </div>
+                    <div class="recent-post">
+                        <img src="../images/thumb-data.jpg" alt="Data">
+                        <div class="recent-post-info">
+                            <h4><a href="#">Les métiers de la data en plein essor</a></h4>
+                            <div class="date">28 Fév 2024</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>Newsletter</h3>
+                    <p style="margin-bottom: 1rem;">Recevez nos actualités chaque mois directement dans votre boîte mail.</p>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <input type="email" placeholder="Votre adresse email" required>
+                        <button type="submit">S'abonner</button>
+                    </form>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>Suivez-nous</h3>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" style="color: var(--text-color); font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" style="color: var(--text-color); font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: var(--text-color); font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: var(--text-color); font-size: 1.5rem;"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Groupe La Passerelle</h3>
+                <p>Votre partenaire de confiance pour la transformation numérique</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Liens Rapides</h3>
+                <ul>
+                    <li><a href="historique.html">Notre Histoire</a></li>
+                    <li><a href="equipe.html">Équipe</a></li>
+                    <li><a href="valeurs.html">Valeurs</a></li>
+                    <li><a href="recrutement.html">Carrières</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Expertises</h3>
+                <ul>
+                    <li><a href="expertises/analyse-donnees.html">Analyse de Données</a></li>
+                    <li><a href="expertises/reseaux.html">Réseaux</a></li>
+                    <li><a href="expertises/bases-donnees.html">Bases de Données</a></li>
+                    <li><a href="expertises/programmation.html">Programmation</a></li>
+                    <li><a href="expertises/securite.html">Sécurité</a></li>
+                    <li><a href="expertises/intelligence-artificielle.html">IA & Big Data</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> ngoyo puma</p>
+                <p><i class="fas fa-phone"></i> +242067159214</p>
+                <p><i class="fas fa-envelope"></i> edouardpoaty6@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Groupe La Passerelle. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/dark-mode.js"></script>
+    <script>
+        // Newsletter form
+        document.getElementById('newsletter-form')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci de votre inscription à notre newsletter !');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
